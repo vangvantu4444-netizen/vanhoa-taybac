@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Văn Hóa Tây Bắc</title>
+
+<style>
+:root{
+    --green:#1e7f4f;
+    --green2:#2fa36b;
+    --dark:#123b2a;
+    --bg:#f3f6f8;
+}
+
+*{
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    font-family:"Segoe UI",Arial,sans-serif;
+    background:var(--bg);
+    color:#333;
+}
+
+/* ================= HERO ================= */
+.hero{
+    min-height:80vh;
+    background:
+        linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),
+        url("images/bac-ha-toan-canh.jpg") center/cover no-repeat;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px;
+}
+
+.hero-box{
+    background:rgba(0,0,0,.45);
+    padding:35px 45px;
+    border-radius:18px;
+    animation:zoomIn 1s ease;
+}
+
+.hero h1{
+    color:#fff;
+    font-size:50px;
+    margin-bottom:12px;
+}
+
+.hero p{
+    color:#f1f1f1;
+    font-style:italic;
+    font-size:18px;
+}
+
+/* ================= NAV ================= */
+nav{
+    position:sticky;
+    top:0;
+    z-index:10;
+    background:white;
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    padding:16px;
+    box-shadow:0 6px 20px rgba(0,0,0,.15);
+}
+
+nav button{
+    background:none;
+    border:none;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    color:var(--green);
+    position:relative;
+}
+
+nav button::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:0;
+    height:3px;
+    background:var(--green2);
+    transition:.3s;
+}
+
+nav button:hover::after{
+    width:100%;
+}
+
+/* ================= MAIN ================= */
+main{
+    max-width:1200px;
+    margin:auto;
+    padding:60px 20px;
+}
+
+section{
+    display:none;
+    animation:fadeUp .7s ease;
+}
+
+h2{
+    font-size:32px;
+    color:var(--dark);
+    margin-bottom:35px;
+    position:relative;
+}
+
+h2::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-12px;
+    width:70px;
+    height:4px;
+    background:var(--green2);
+    border-radius:3px;
+}
+
+/* ================= CARD ================= */
+.card{
+    background:white;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+    transition:.35s;
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.01);
+    box-shadow:0 18px 45px rgba(0,0,0,.2);
+}
+
+.card h3{
+    color:var(--green);
+    margin-top:0;
+}
+
+.card p{
+    line-height:1.6;
+}
+
+/* ================= GRID ================= */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:35px;
+}
+
+/* ================= IMAGE ================= */
+img{
+    width:100%;
+    border-radius:14px;
+    margin:18px 0;
+    transition:.4s;
+}
+
+.card:hover img{
+    transform:scale(1.05);
+}
+
+/* ================= FORM ================= */
+form input{
+    width:100%;
+    padding:12px;
+    margin-bottom:18px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    font-size:15px;
+}
+
+form button{
+    width:100%;
+    background:linear-gradient(135deg,var(--green),var(--green2));
+    border:none;
+    color:white;
+    padding:14px;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+form button:hover{
+    transform:scale(1.05);
+}
+
+.center{
+    text-align:center;
+}
+
+/* ================= ANIMATION ================= */
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(30px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes zoomIn{
+    from{opacity:0;transform:scale(.9);}
+    to{opacity:1;transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-box">
+        <h1>Văn Hóa Tây Bắc-Bắc Hà</h1>
+        <p>Nơi hội tụ tinh hoa văn hóa các dân tộc vùng núi phía Bắc Việt Nam</p>
+    </div>
+</div>
+
+<!-- NAV -->
+<nav>
+    <button onclick="showSection('gioithieu')">Giới thiệu</button>
+    <button onclick="showSection('lehoi')">Lễ hội</button>
+    <button onclick="showSection('amthuc')">Ẩm thực</button>
+    <button onclick="showSection('dangky')">Đăng ký</button>
+</nav>
+
+<main>
+
+<!-- GIỚI THIỆU -->
+<section id="gioithieu">
+<h2>Giới thiệu chung</h2>
+<div class="card">
+<p>
+Bắc Hà là vùng núi thuộc phía Bắc Việt Nam,
+nơi sinh sống của nhiều dân tộc thiểu số như Mông, Tày,
+Dao, Nùng, Thái, Giáy…
+</p>
+<img src="images/bac-ha.jpg">
+
+<p>
+Văn hóa Bắc Hà thể hiện rõ qua lễ hội truyền thống,
+phong tục tập quán, trang phục dân tộc,
+ẩm thực đặc trưng và sinh hoạt cộng đồng.
+Bắc Hà (Lào Cai) là địa danh tiêu biểu,
+được mệnh danh là “cao nguyên trắng”.
+</p>
+</div>
+</section>
+
+<!-- LỄ HỘI -->
+<section id="lehoi">
+<h2>Lễ hội truyền thống</h2>
+<div class="grid">
+
+<div class="card">
+<h3>Lễ hội Gầu Tào</h3>
+<img src="images/gau-tao.jpg">
+<p>Lễ hội cầu phúc, sức khỏe và mùa màng bội thu của người Mông.</p>
+<p>Múa khèn, ném pao, hát giao duyên thể hiện tinh thần cộng đồng.</p>
+</div>
+
+<div class="card">
+<h3>Lễ hội Xuống đồng</h3>
+<img src="images/xuong-dong.jpg">
+<p>Lễ hội Xuống đồng ở Bắc Hà (Lào Cai) là lễ hội nông nghiệp truyền thống của các dân tộc Tày, Giáy, diễn ra vào đầu xuân (thường tháng Giêng Âm lịch) tại các xã như Tà Chải, Bảo Nhai, cầu mong mùa màng bội thu, mưa thuận gió hòa, gồm phần lễ trang nghiêm (rước đất, rước nước, cúng thần linh) và phần hội sôi động (múa xòe, hát dân ca, trò chơi dân gian như kéo co, ném còn, thi cày trâu), mang ý nghĩa gắn kết cộng đồng và bảo tồn văn hóa dân tộc. </p></div>
+
+<div class="card">
+<h3>Festival Cao nguyên trắng Bắc Hà</h3>
+<img src="images/festival-1.jpg">
+<p>Tổ chức định kỳ (ví dụ năm 2025), kết hợp nhiều hoạt động văn hóa đặc sắc như Lễ hội Nhảy lửa, chương trình nghệ thuật, quảng bá du lịch. .</p>
+<p>Cầu mong mưa thuận gió hòa, cuộc sống ấm no.</p>
+</div>
+
+<div class="card">
+<h3>Lễ hội Nhảy lửa</h3>
+<img src="images/nhay-lua.jpg">
+<p>Người Dao đỏ nhảy trên than hồng đầu năm mới.</p>
+<p>Lễ hội nhảy lửa (Pút tồng) của người Dao đỏ ở Bắc Hà thường được tổ chức vào những ngày đầu năm âm lịch, từ mùng 1 đến ngày 15 tháng Giêng, gắn với lễ Cấp sắc, mang ý nghĩa xua đuổi tà ma, cầu may mắn, tài lộc cho năm mới; tuy nhiên, các sự kiện lớn trong khuôn khổ Festival Cao nguyên trắng có thể có ngày cố định (như 15/2/2025), nhưng thời gian chính thức phụ thuộc vào phong tục từng gia đình.
+Thể hiện sức mạnh tinh thần và niềm tin tâm linh.</p>
+</div>
+
+<div class="card">
+<h3>Đua ngựa Bắc Hà</h3>
+<img src="images/dua-ngua.jpg">
+<p>Lễ hội thể thao – văn hóa nổi tiếng vùng cao.</p>
+<p>Ủy ban nhân nhân xã Bắc Hà (Lào Cai) cho biết, sẽ tổ chức giải đua ngựa vào thứ 7 hằng tuần, bắt đầu từ ngày 15/11 tới đây. Theo Ủy ban nhân dân xã Bắc Hà, giải đua ngựa hằng tuần này sẽ bắt đầu vào lúc 14 giờ 30 phút, thứ Bảy, ngày 15/11/2025, tại Sân vận động trung tâm xã Bắc Hà.</p>
+</div>
+
+<div class="card">
+<h3>Các hoạt động khác</h3>
+<img src="images/hoat-dong-khac.jpg">
+<p>Trải nghiệm văn hóa: Tham gia các trò chơi dân gian như ném pao, kéo co, thưởng thức điệu múa, tiếng khèn của đồng bào dân tộc, theo PYS Travel.></p>
+<p>Ngắm hoa lê nở: Vào tháng 3, cao nguyên Bắc Hà bừng sáng sắc trắng tinh khôi của hoa lê, tạo nên một khung cảnh đẹp như tranh, theo Laodong.vn https://laod</p>
+</div>
+
+</div>
+</section>
+
+<!-- ẨM THỰC -->
+<section id="amthuc">
+<h2>Ẩm thực đặc sản Bắc Hà</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Thắng cố Bắc Hà</h3>
+<img src="images/thang-co.jpg">
+<p>
+Nhắc đến đặc sản Bắc Hà, không thể không kể đến món thắng cố – món ăn truyền thống
+nổi tiếng của người Mông vùng cao. Thắng cố thường xuất hiện tại các phiên chợ Bắc Hà
+và các dịp lễ hội.
+</p>
+<p>
+Món ăn được nấu từ nội tạng và xương ngựa (hoặc bò, lợn), hầm nhừ cùng thảo quả,
+mắc khén, gừng, sả. Thắng cố có vị đậm đà, béo ngậy, ăn kèm mèn mén và rượu ngô rất đúng vị.
+</p>
+</div>
+
+<div class="card">
+<h3>Phở Bắc Hà</h3>
+<img src="images/pho-chua.jpg">
+<p>
+Phở Bắc Hà nổi tiếng với phở chua, phở trộn và phở chan. Phở chua có nước chua lên men
+từ dấm gạo nếp – linh hồn của món ăn, tạo vị thanh mát, dễ ăn.
+</p>
+<p>
+Phở chan gồm phở gà và phở xá xíu, chan nước dùng nóng hổi, ngọt thanh từ xương ninh kỹ,
+thể hiện sự tinh tế trong ẩm thực vùng cao.
+</p>
+</div>
+
+<div class="card">
+<h3>Khâu nhục Bắc Hà</h3>
+<img src="images/khau-nhuc.jpg">
+<p>
+Khâu nhục là món ăn nghi lễ của người Tày, Nùng, thường xuất hiện trong cưới hỏi,
+lễ Tết và mâm cỗ đãi khách quý. Thịt ba chỉ được rán vàng rồi hấp nhiều giờ cùng gia vị rừng.
+</p>
+<p>
+Khi ăn, khâu nhục có da giòn nhẹ, mỡ tan, thịt mềm nhừ, thơm đậm và rất đưa cơm.
+</p>
+</div>
+
+<div class="card">
+<h3>Xôi ngũ sắc Bắc Hà</h3>
+<img src="images/xoi-ngu-sac.jpg">
+<p>
+Xôi ngũ sắc là món ăn truyền thống của người Tày, Nùng với 5 màu tượng trưng cho ngũ hành.
+Màu xôi được nhuộm từ các loại lá rừng tự nhiên.
+</p>
+<p>
+Xôi dẻo thơm, đẹp mắt, mang ý nghĩa may mắn, sung túc và gắn kết cộng đồng.
+</p>
+</div>
+
+<div class="card">
+<h3>Rượu ngô Bản Phố</h3>
+<img src="images/ruou-ngo.jpg">
+<p>
+Rượu ngô Bản Phố được nấu thủ công từ ngô nếp và men lá truyền thống.
+Rượu có mùi thơm dịu, vị ngọt nhẹ, uống ấm người và không gây đau đầu.
+</p>
+</div>
+
+<div class="card">
+<h3>Mận Tam Hoa Bắc Hà</h3>
+<img src="images/man-tam-hoa.jpg">
+<p>
+Mận Tam Hoa Bắc Hà chín rộ vào tháng 5–6, quả to, thịt giòn, vị ngọt thanh xen chua nhẹ.
+Mận có thể ăn tươi hoặc chế biến thành mứt, siro, rượu mận.
+</p>
+</div>
+
+<div class="card">
+<h3>Bánh chưng đen Bắc Hà</h3>
+<img src="images/banh-chung-den.jpg">
+<p>
+Bánh chưng đen được làm từ gạo nếp nương trộn bột than cây Lúc Lắc,
+có màu đen đặc trưng, thơm bùi và tốt cho sức khỏe.
+</p>
+</div>
+
+<div class="card">
+<h3>Tương ớt Bắc Hà</h3>
+<img src="images/tuong-ot.jpg">
+<p>
+Tương ớt Bắc Hà làm thủ công từ ớt rừng và gia vị núi rừng,
+có vị cay nồng sâu, rất hợp ăn kèm thắng cố, khâu nhục và đồ nướng.
+</p>
+</div>
+
+<div class="card">
+<h3>Thịt lợn đen nướng</h3>
+<img src="images/thit-lon-đen.jpg">
+<p>
+hịt lợn đen Bắc Hà nổi tiếng với các món ăn đậm đà hương vị núi rừng như Thịt lợn đen quay (thường ướp lá mắc mật, da giòn), luộc/hấp (cuốn bánh tráng, chấm mắm tép), nướng (với mắc khén, hạt dổi), và các món chế biến khác như giả cầy, xào măng. Đặc biệt nhất có thể kể đến thịt lợn đen hun khói gác bếp thơm lừng, chắc ngọt, giữ được độ mềm tự nhiên. 
+</p>
+</div>
+
+<div class="card">
+<h3>Nấm chân chim</h3>
+<img src="images/nam-chan-chim.jpg">
+<p>
+Nấm chân chim là loại nấm quý chỉ có ở Bắc Hà,
+khi nấu chín có vị ngọt thanh, dai nhẹ và mùi thơm rất đặc trưng.
+</p>
+</div>
+
+<div class="card">
+<h3>Măng vầu Bắc Hà</h3>
+<img src="images/mang-vau.jpg">
+<p>
+Măng vầu có vị ngọt thanh pha chút đắng nhẹ,
+thường được luộc, phơi khô hoặc ngâm chua,
+là món ăn quen thuộc của người dân vùng cao.
+</p>
+</div>
+
+<div class="card">
+<h3>Cốm Bắc Hà đầu thu</h3>
+<img src="images/com-bac-ha.jpg">
+<p>
+Cốm Bắc Hà được làm từ lúa nếp non,
+giã thủ công, dẻo thơm và gói trong lá dong,
+là thức quà tinh hoa của mùa thu vùng cao.
+</p>
+</div>
+
+</div>
+</section>
+
+
+<!-- ĐĂNG KÝ -->
+<section id="dangky">
+<h2>Đăng ký tìm hiểu văn hóa</h2>
+<div class="card">
+<form onsubmit="guiThongTin();return false;">
+<input type="text" placeholder="Họ và tên" required>
+<input type="date" required>
+<input type="text" placeholder="Căn cước công dân" required>
+<input type="tel" placeholder="Số điện thoại" required>
+<button type="submit">Gửi đăng ký</button>
+</form>
+</div>
+</section>
+
+<section id="xong" class="center">
+<h2>Hoàn tất</h2>
+<p>Thông tin của bạn đã được gửi thành công.</p>
+</section>
+
+</main>
+
+<script>
+function showSection(id){
+    document.querySelectorAll("section").forEach(s=>s.style.display="none");
+    document.getElementById(id).style.display="block";
+}
+function guiThongTin(){
+    showSection("xong");
+}
+showSection("gioithieu");
+</script>
+
+</body>
+</html>
